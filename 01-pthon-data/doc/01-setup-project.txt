@@ -1,0 +1,34 @@
+## POWERSHELL
+
+Buat folder project
+> mkdir my-project
+> cd my-project
+
+Inisialisasi Virtual Environment
+> python -m venv .venv
+
+Struktur folder:
+my-project/
+├── .venv/
+└──
+
+Aktivasi virtual ENV
+> .\.venv\Scripts\Activate.ps1
+
+Jika berhasil maka tampilan powershell:
+(.venv) PS C:\my-project>
+
+Jika muncul error Execution Policy, jalankan:
+> Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+Install dependencies
+> pip install requests numpy pandas
+
+Simpan dependencies
+> pip freeze > requirements.txt
+
+Instal ulang dependencies
+> pip install -r requirements.txt
+
+Deactivate:
+> deactivate    

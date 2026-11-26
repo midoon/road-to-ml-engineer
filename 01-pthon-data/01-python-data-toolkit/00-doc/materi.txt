@@ -1,0 +1,44 @@
+=================== Struktur Project ===================
+
+01-python-data-toolkit/
+├── data_toolkit/
+│   ├── __init__.py
+│   ├── cli.py
+│   ├── readers.py
+│   ├── inspection.py
+│   └── converters.py
+├── tests/
+│   └── __init__.py
+├── sample_data/
+├── .gitignore
+├── README.md
+└── requirements.txt
+
+Sebelum coding, pahami tiga konsep:
+1. Module: satu file Python (readers.py adalah module).
+2. Package: kumpulan module Python dalam satu folder (data_toolkit adalah package).
+3. __init__.py: menandai folder sebagai package Python dan dapat digunakan untuk mengatur API package.
+
+=================== Menjalankan Module ===================
+menjalankan dari root folder project:
+> python -m data_toolkit.cli
+
+Mengapa menggunakan -m?
+Karena kita menjalankan cli sebagai module dari package data_toolkit, sehingga import antar-module lebih konsisten.
+
+Perbedaan python cli.py dan python -m data_toolkit.cli
+1. Menjalankan file secara langsung: 
+> python data_toolkit/cli.py
+Python menjalankan cli.py sebagai script biasa. Konsekuensinya:
+- Python menganggap file tersebut sebagai program utama.
+- Konteks package tidak dikenali dengan cara yang sama seperti module.
+- Relative import seperti from .readers import ... bisa mengalami error.
+
+2. Menjalankan sebagai module
+> python -m data_toolkit.cli
+Python menjalankan cli.py sebagai bagian dari package data_toolkit.
+Keuntungannya:
+- Konteks package dikenali.
+- Mendukung relative import.
+- Lebih konsisten untuk project yang memiliki banyak module dan package.
+Rekomendasi: biasakan menggunakan python -m untuk menjalankan module package dari root project.
