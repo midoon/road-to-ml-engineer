@@ -12,3 +12,6 @@ def get_file_extension(path: Path) -> str:
 
 def read_csv(path: Path) -> pd.DataFrame:
     return pd.read_csv(path)
+
+def read_json(path: Path) -> pd.DataFrame:
+    return pd.read_json(path)
